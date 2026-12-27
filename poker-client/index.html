@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- 手机：添加到主屏幕后以全屏方式打开（没有浏览器地址栏，横屏玩牌空间更大） -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="趣玩遊戲" />
+    <meta name="theme-color" content="#3f2812" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- 搜索引擎：两个标记之间的内容由服务端按 ?lang= 换成对应语言（poker-server/src/seo.js），这里是开发环境用的繁体默认值 -->
+    <!--seo-->
+    <title>趣玩遊戲大廳 - 線上德州撲克、摜蛋、鬥地主、麻將、象棋</title>
+    <meta name="description" content="打開瀏覽器就能玩的線上棋牌遊戲大廳：德州撲克、摜蛋、鬥地主、雙扣、升級、麻將、五子棋、象棋、圍棋、21點等 16 款遊戲。註冊就送 1000 趣豆，一個人也能和機器人開局，電腦、手機、平板免下載。" />
+    <!--/seo-->
+    <style>
+      /* 不执行 JS 的爬虫看到的静态正文；正常打开时 React 很快就替换掉，延迟淡入免得一闪而过 */
+      .seo-static { max-width: 640px; margin: 12vh auto; padding: 0 20px; color: #5a4633; font: 15px/1.7 system-ui, sans-serif; text-align: center; animation: seo-in .4s 2s both; }
+      .seo-static h1 { font-size: 28px; margin: 0 0 8px; color: #3f2812; }
+      .seo-static h2 { font-size: 17px; margin: 18px 0 4px; }
+      .seo-static ul { list-style: none; padding: 0; margin: 0; }
+      .seo-static a { color: #b7791f; font-weight: 700; }
+      @keyframes seo-in { from { opacity: 0; } }
+    </style>
+  </head>
+  <body>
+    <!-- React 应用挂载点，入口见 src/main.jsx -->
+    <div id="root"><!--seo-body--><main class="seo-static">
+        <h1>趣玩遊戲大廳</h1>
+        <p>打開瀏覽器就能玩，隨時隨地開一局</p>
+        <ul><li>註冊就送 1000 趣豆，每天打卡還能再領</li><li>一個人也能玩，叫機器人坐滿馬上開局</li><li>電腦、手機、平板都能玩，無需下載</li></ul>
+        <h2>遊戲</h2>
+        <p>德州撲克、摜蛋、雙扣、鬥地主、升級、牛牛、炸金花、大眾麻將、杭州麻將、四川麻將、五子棋、象棋、軍棋、圍棋、21點、幸運7</p>
+        <p><a href="/login">登入 / 註冊</a></p>
+      </main><!--/seo-body--></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

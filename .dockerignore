@@ -1,0 +1,12 @@
+# 不打进镜像：密钥、本地数据、依赖（镜像里会重新安装）
+**/.env
+**/.env.*
+!**/.env.example
+poker-server/data/
+poker-server/logs/
+poker-admin/server/data/
+**/node_modules/
+poker-client/dist/
+poker-admin/web/dist/
+_to_delete/
+.git/

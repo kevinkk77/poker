@@ -1,0 +1,22 @@
+{
+  "name": "poker-admin-server",
+  "version": "1.0.0",
+  "description": "趣玩游戏大厅管理后台：后端（Express，直连 MySQL 查询，玩家数据的修改通过游戏服务的内部接口）",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js",
+    "admin:create": "node scripts/create-admin.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.26.0",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

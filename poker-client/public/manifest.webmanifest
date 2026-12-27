@@ -1,0 +1,12 @@
+{
+  "name": "趣玩遊戲大廳 Qu Game",
+  "short_name": "趣玩遊戲",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2e1b0c",
+  "theme_color": "#3f2812",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,23 @@
+# 管理后台镜像：构建后台前端，由后台服务同时提供页面和 API（默认端口 4100）
+#   docker build -f Dockerfile.admin -t quwan-admin .
+#   docker run -p 127.0.0.1:4100:4100 --env-file poker-admin/server/.env quwan-admin
+#   容器里要监听 0.0.0.0 才能映射出来（ADMIN_HOST），对外开放到哪由 -p 决定：上面只映射到宿主机的 127.0.0.1。
+#   GAME_SERVER_URL 指向游戏服务容器的内部接口，如 http://game:4010
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY shared ./shared
+COPY poker-admin/web/package*.json ./poker-admin/web/
+RUN npm install --prefix poker-admin/web
+COPY poker-admin/web ./poker-admin/web
+RUN npm run build --prefix poker-admin/web
+
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production PORT=4100 ADMIN_HOST=0.0.0.0
+COPY shared ./shared
+COPY poker-admin/server/package*.json ./poker-admin/server/
+RUN npm install --omit=dev --prefix poker-admin/server
+COPY poker-admin/server ./poker-admin/server
+COPY --from=build /app/poker-admin/web/dist ./poker-admin/web/dist
+EXPOSE 4100
+CMD ["node", "poker-admin/server/src/index.js"]

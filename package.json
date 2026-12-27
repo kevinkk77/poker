@@ -1,0 +1,29 @@
+{
+  "name": "poker",
+  "version": "1.0.0",
+  "description": "趣玩游戏大厅：免下载的网页棋牌平台。poker-client 游戏前端、poker-server 游戏服务、poker-admin 管理后台",
+  "private": true,
+  "scripts": {
+    "setup": "npm install --prefix poker-server && npm install --prefix poker-client && npm install --prefix poker-admin/server && npm install --prefix poker-admin/web",
+    "dev:server": "npm run dev --prefix poker-server",
+    "dev:client": "npm run dev --prefix poker-client",
+    "dev:admin": "npm run dev --prefix poker-admin/server",
+    "dev:admin-web": "npm run dev --prefix poker-admin/web",
+    "build": "npm run build --prefix poker-client",
+    "build:admin": "npm run build --prefix poker-admin/web",
+    "start": "npm start --prefix poker-server",
+    "start:admin": "npm start --prefix poker-admin/server",
+    "test": "npm test --prefix poker-server && npm test --prefix poker-admin/server",
+    "admin:create": "npm run admin:create --prefix poker-admin/server --",
+    "db:init": "npm run db:init --prefix poker-server",
+    "db:create-user": "bash poker-server/scripts/create-mysql-user.sh",
+    "db:convert-tz": "npm run db:convert-tz --prefix poker-server --",
+    "migrate": "npm run migrate --prefix poker-server",
+    "migrate:status": "npm run migrate:status --prefix poker-server",
+    "migrate:new": "npm run migrate:new --prefix poker-server --",
+    "pm2:start": "npm run build && npm run build:admin && pm2 start ecosystem.config.cjs",
+    "pm2:restart": "pm2 restart ecosystem.config.cjs",
+    "pm2:stop": "pm2 stop ecosystem.config.cjs",
+    "pm2:logs": "pm2 logs poker-server poker-admin"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "poker-server",
+  "version": "1.0.0",
+  "description": "趣玩游戏大厅后端：Express + Socket.IO，负责账号、大厅和所有牌局逻辑",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js ../shared/*.test.js",
+    "db:init": "node scripts/db-init.js",
+    "db:create-user": "bash scripts/create-mysql-user.sh",
+    "migrate": "node scripts/migrate.js up",
+    "migrate:status": "node scripts/migrate.js status",
+    "migrate:new": "node scripts/migrate.js new",
+    "db:convert-tz": "node scripts/convert-tz.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mysql2": "^3.26.0",
+    "nodemailer": "^10.6.3",
+    "socket.io": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
